@@ -1,0 +1,22 @@
+{
+  "name": "my-agent",
+  "version": "0.1.0",
+  "description": "A minimal, teachable TypeScript agent runtime with loop, tools, context, trace, and memory.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/coolmenu/my-agent.git"
+  },
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "test": "bun test",
+    "test:core": "bun test packages/agent-core/test",
+    "typecheck": "bunx tsc --noEmit"
+  },
+  "dependencies": {
+    "@my-agent/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.14"
+  }
+}

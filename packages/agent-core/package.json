@@ -1,0 +1,15 @@
+{
+  "name": "@my-agent/core",
+  "version": "0.1.0",
+  "description": "Core agent runtime: loop, tools, context, trace, memory, and repo tools.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "execa": "^9.6.1",
+    "openai": "^6.45.0",
+    "zod": "^4.4.3"
+  }
+}

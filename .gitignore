@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Generated demo outputs
+demos/**/last_trace*.jsonl
+demos/**/output/
+demos/writing_grounding/output/
+/tmp/
