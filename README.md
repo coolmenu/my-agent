@@ -1,4 +1,4 @@
-# my-agent
+# Traceforge
 
 [![CI](https://github.com/coolmenu/my-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/coolmenu/my-agent/actions/workflows/ci.yml)
 
