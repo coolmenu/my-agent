@@ -8,4 +8,6 @@ node_modules/
 demos/**/last_trace*.jsonl
 demos/**/output/
 demos/writing_grounding/output/
+demos/symbol_grounding/report_*.json
+demos/symbol_grounding/receipt_*.md
 /tmp/
