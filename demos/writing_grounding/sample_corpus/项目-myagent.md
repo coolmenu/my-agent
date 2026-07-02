@@ -1,6 +1,6 @@
 # my_agent 项目笔记
 
-这是一个用 OCaml 写的 agent 实验项目，调用 DeepSeek。
+这是一个用 TypeScript/Bun 写的 agent 运行时，调用 DeepSeek。
 
 目前能做：tool-calling loop、trace、context 管理、超大结果外置化、versioned memory。
 

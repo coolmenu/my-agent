@@ -21,7 +21,7 @@ type WriteSpec = [step: number, key: string, provenance: Provenance, text: strin
 const writes: WriteSpec[] = [
   [1, "project.default_model", "model_summarized", "default model is gpt-4o-mini"],
   [2, "project.default_model", "tool_observed", "default model is deepseek-v4-flash"],
-  [3, "user.name", "user_confirmed", "user is Li Ming"],
+  [3, "user.name", "user_confirmed", "user is Alex"],
   [4, "user.name", "tool_observed", "user is Alice"],
 ];
 
@@ -57,7 +57,7 @@ const recallOnlyWinners = (() => {
   const texts = recalledTexts(10);
   return (
     texts.includes("default model is deepseek-v4-flash") &&
-    texts.includes("user is Li Ming") &&
+    texts.includes("user is Alex") &&
     !texts.includes("default model is gpt-4o-mini") &&
     !texts.includes("user is Alice")
   );

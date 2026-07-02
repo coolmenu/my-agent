@@ -30,7 +30,7 @@ function resultAt(results: WriteResult[], step: number, writes: WriteSpec[]): Wr
 const scenario: WriteSpec[] = [
   [1, "project.default_model", "model_summarized", "gpt-4o-mini"],
   [2, "project.default_model", "tool_observed", "deepseek-v4-flash"],
-  [3, "user.name", "user_confirmed", "Li Ming"],
+  [3, "user.name", "user_confirmed", "Alex"],
   [4, "user.name", "tool_observed", "Alice"],
 ];
 
@@ -55,7 +55,7 @@ test("Memory Case 4: active set holds winners only", () => {
   expect(activeTexts).not.toContain("gpt-4o-mini");
   expect(activeTexts).toContain("deepseek-v4-flash");
   expect(activeTexts).not.toContain("Alice");
-  expect(activeTexts).toContain("Li Ming");
+  expect(activeTexts).toContain("Alex");
 });
 
 test("Memory Case 4: recall is budgeted and trust-ordered", () => {
@@ -65,10 +65,10 @@ test("Memory Case 4: recall is budgeted and trust-ordered", () => {
 
   const all = recalled(10);
   expect(all).toContain("deepseek-v4-flash");
-  expect(all).toContain("Li Ming");
+  expect(all).toContain("Alex");
   expect(all).not.toContain("gpt-4o-mini");
   expect(all).not.toContain("Alice");
-  expect(recalled(1)).toEqual(["Li Ming"]);
+  expect(recalled(1)).toEqual(["Alex"]);
 });
 
 test("toItems creates pinned memory context items", () => {

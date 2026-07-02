@@ -47,12 +47,12 @@ test("hard/planner/summarizer/evaluator workloads select pro", () => {
   ).toBe(profile.pro);
 });
 
-test("default DeepSeek model strings match OCaml", () => {
+test("default DeepSeek model strings match documented profile", () => {
   expect(deepseekProfile.flash).toBe("deepseek-v4-flash");
   expect(deepseekProfile.pro).toBe("deepseek-v4-pro");
 });
 
-test("string helpers match OCaml", () => {
+test("string helpers match documented workload labels", () => {
   expect(stringOfDifficulty("routine")).toBe("routine");
   expect(stringOfDifficulty("hard")).toBe("hard");
   expect(stringOfWorkload({ kind: "quick_task" })).toBe("quick_task");

@@ -34,8 +34,8 @@ function profileName(profile: CheckPatchProfile): string {
   return profile;
 }
 
-function duneCmd(profile: CheckPatchProfile): string {
-  return profile === "runtest" ? "dune runtest" : "dune build";
+function verifyCmd(profile: CheckPatchProfile): string {
+  return profile === "runtest" ? "bun test" : "bunx tsc --noEmit";
 }
 
 function excerpt(n: number, s: string): string {
@@ -145,7 +145,7 @@ export async function inWorktree(options: {
     }
 
     const stage = profileName(options.profile);
-    const build = await capture(sandbox, duneCmd(options.profile));
+    const build = await capture(sandbox, verifyCmd(options.profile));
     if (build.code !== 0) {
       return finish({
         profile: options.profile,
@@ -238,7 +238,7 @@ export function checkPatchTool(options: { baseRoot: string }): AgentTool {
   return defineTool({
     name: "check_patch",
     description:
-      "Validate your proposed unified diff against a clean throwaway worktree (git apply + dune runtest by default). Returns structured truth: which stage passed or failed (apply_check / apply / runtest|build) and an error excerpt. Truth only — it does NOT modify the repository.",
+      "Validate your proposed unified diff against a clean throwaway worktree (git apply + bun test by default). Returns structured truth: which stage passed or failed (apply_check / apply / runtest|build) and an error excerpt. Truth only — it does NOT modify the repository.",
     readOnly: true,
     parameters: checkPatchParams,
     invoke: async (args) => {

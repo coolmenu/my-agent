@@ -1,5 +1,7 @@
 # my-agent
 
+[![CI](https://github.com/coolmenu/my-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/coolmenu/my-agent/actions/workflows/ci.yml)
+
 A minimal, teachable **TypeScript/Bun agent runtime**. The goal is not another
 large SDK — it is to make core agent mechanics visible, testable, and replayable:
 
@@ -16,6 +18,7 @@ demos and tests you can run locally.
 ## Requirements
 
 - [Bun](https://bun.sh) 1.1+
+- [Git](https://git-scm.com/) for coding-worker and patch-validation demos
 - A [DeepSeek](https://platform.deepseek.com/) API key for live demos (`DEEPSEEK_API_KEY`)
 
 ## Quick start
@@ -42,7 +45,7 @@ Run the full test suite:
 
 ```sh
 bun test
-bunx tsc --noEmit
+bun run typecheck
 ```
 
 ## Package layout
@@ -62,13 +65,13 @@ prompts/               prompt assets used by select demos
 | `tool` | Tool specs, Zod validation, dispatch with errors as tool messages |
 | `context` | Context policies (full, sliding window, pinned) and budget planning |
 | `externalized` | Oversized tool results stored by ref; `read_ref` paging |
-| `trace` | OCaml-compatible JSONL event recording |
+| `trace` | Stable JSONL trace schema for replay and debugging |
 | `openai-chat-client` | OpenAI-compatible chat API (DeepSeek tested) |
 | `repo-tools` | Read-only repo tools: list, read, slice, search |
 | `memory` | Trust-ordered facts with supersession and budgeted recall |
 | `model` | Flash/Pro routing policy for DeepSeek workloads |
 | `grounding` | Verbatim quote verification against repo files |
-| `checkPatch` | Disposable worktree: validate unified diffs + run tests |
+| `checkPatch` | Disposable git worktree: validate unified diffs + `bun test` |
 | `structuredEdit` | Atomic search/replace edits with verification |
 | `expert` | Load expert cards, select specialists, render task prompts |
 
@@ -91,7 +94,12 @@ prompts/               prompt assets used by select demos
 | Expert mode | `bun demos/expert_mode_ts/main.ts` | Offline expert routing |
 
 Add `dry` to coding-worker demos to inspect prompts without calling the API.
-For live coding-worker runs, `git` must be available (detached worktrees under `/tmp`).
+
+For live coding-worker runs you need `git`, `DEEPSEEK_API_KEY`, and a clean repo
+with at least one commit — workers use detached git worktrees under `/tmp`.
+
+`check_patch` and `structured_edit` also use disposable worktrees and run
+`bun test` (or `bunx tsc --noEmit` with `profile: "build"`) inside the sandbox.
 
 ## Environment
 

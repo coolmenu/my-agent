@@ -23,7 +23,7 @@ const result = await client.create({
   model: "deepseek-v4-flash",
   messages: [
     system("You are a concise assistant. Reply in Chinese."),
-    user("用一句话说明 OCaml 的 effect system 是什么,不超过 40 个字。"),
+    user("用一句话说明 agent tool calling 是什么,不超过 40 个字。"),
   ],
   temperature: 0.3,
 });

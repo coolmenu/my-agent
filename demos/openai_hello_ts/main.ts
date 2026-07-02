@@ -24,7 +24,7 @@ const body = {
     },
     {
       role: "user",
-      content: "用一句话介绍 OCaml 的 Eio 库,不要超过 30 个字。",
+      content: "用一句话介绍 TypeScript agent loop 是什么,不要超过 30 个字。",
     },
   ],
   stream: false,

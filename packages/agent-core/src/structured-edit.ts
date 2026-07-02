@@ -290,7 +290,7 @@ export function structuredEditTool(options: { baseRoot: string }): AgentTool {
   return defineTool({
     name: "structured_edit",
     description:
-      "Change code by intent: give one or more {file, old, new} edits and the harness applies them in a clean throwaway worktree and runs dune runtest by default. Each `old` must be a verbatim snippet that occurs EXACTLY ONCE in its file. All edits apply atomically. Returns structured truth. Truth only; it does NOT modify the real repository.",
+      "Change code by intent: give one or more {file, old, new} edits and the harness applies them in a clean throwaway worktree and runs bun test by default. Each `old` must be a verbatim snippet that occurs EXACTLY ONCE in its file. All edits apply atomically. Returns structured truth. Truth only; it does NOT modify the real repository.",
     readOnly: true,
     parameters: toolParams,
     invoke: async (args) => {
